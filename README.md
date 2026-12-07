@@ -24,3 +24,7 @@ Edit text and destinations in `index.html`, presentation in `style.css`, and pla
 ## Link preview
 
 The static social metadata in `index.html` points to `assets/invitation-cover-mobile.jpg`, a portrait screenshot of the opening page at a 390px mobile viewport. Its absolute URLs use the repository’s GitHub Pages address. Update them if you move the site to another domain or repository.
+
+## Alternate celebrations timeline
+
+Branch: `celebrations-timeline`. Start this checkout with `python3 -m http.server 8138 --bind 127.0.0.1` and visit `http://127.0.0.1:8138/#carnival`. The original preview uses port 8137. This version uses the same five uncropped images, with a continuous centered line and the event details on the right.

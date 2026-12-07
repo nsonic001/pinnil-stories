@@ -124,7 +124,10 @@
   const cue = document.querySelector('.scroll-cue');
   function currentChapter() {
     if (Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight - 1) return chapters.at(-1);
-    const middle = window.innerHeight / 2;
+    // Compact timeline entries may share a viewport. Advance from the first
+    // visible entry instead of skipping one already above the midpoint.
+    const timeline = document.getElementById('celebrations').getBoundingClientRect();
+    const middle = timeline.top <= 4 && timeline.bottom > 4 ? 4 : window.innerHeight / 2;
     return chapters.find(({ page }) => page.getBoundingClientRect().bottom > middle) || chapters.at(-1);
   }
   function needsInvitationEnd(page) {
