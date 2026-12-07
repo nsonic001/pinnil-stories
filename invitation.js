@@ -1,6 +1,8 @@
 // The only video shipped is a physical 17-second extract. Never request the full film.
 (() => {
   const el = (id) => document.getElementById(id);
+  const header = document.querySelector("header");
+  new ResizeObserver(() => document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`)).observe(header);
   const film = el("film"),
     sound = el("sound");
   const section = el("opening"),
@@ -76,6 +78,12 @@
       try { await film.play(); } catch { failure(); }
     } else { film.muted = !film.muted; }
     syncSound();
+  });
+  // One tap on the film enables audio if the browser required muted autoplay.
+  film.addEventListener('click', event => {
+    if (!active || (!film.muted && !film.paused)) return;
+    event.stopPropagation();
+    sound.click();
   });
   ["playing", "pause", "volumechange"].forEach(event => film.addEventListener(event, syncSound));
   film.addEventListener("error", failure);
