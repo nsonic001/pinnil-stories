@@ -615,17 +615,16 @@ h3,
 .timeline { background: #f8f2e6; color: #481b25; }
 .timeline-event { position: relative; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; column-gap: clamp(2rem,6vw,5rem); padding: clamp(1.6rem,4vw,3rem) clamp(.9rem,3vw,2.5rem); max-width: 53rem; margin: auto; }
 .timeline-event::before { content: ''; position: absolute; top: 0; bottom: 0; width: 1px; left: 50%; background: #bfa372; }
-.timeline-group:first-child .timeline-event:first-of-type::before { top: 50%; }
-.timeline-group:last-child .timeline-event:last-of-type::before { bottom: 50%; }
+.timeline-event:first-of-type::before { top: 50%; }
+.timeline-event:last-of-type::before { bottom: 50%; }
 .timeline-event::after { content: ''; position: absolute; top: 50%; left: 50%; width: .55rem; height: .55rem; transform: translate(-50%,-50%) rotate(45deg); background: #8a6935; border: 2px solid #f8f2e6; outline: 1px solid #bfa372; }
 .timeline-art { justify-self: end; width: min(100%, 11rem); padding: 4px; background: #fffaf0; border: 1px solid #c6ad83; box-shadow: 0 4px 14px #47352112; }
 .timeline-art img { display: block; width: 100%; height: auto; }
 .timeline-copy { min-width: 0; text-align: left; overflow-wrap: anywhere; }
-.timeline-copy h2 { margin: .28em 0 .5em; font-size: clamp(1.6rem,4vw,3rem); }
+.timeline-copy h3 { margin: .28em 0 .5em; font-size: clamp(1.6rem,4vw,3rem); }
 .timeline-when { font-size: .96rem; line-height: 1.6; }
 .timeline-message { margin-top: .7rem; font: italic 1.05rem/1.45 var(--serif); }
 
-.timeline-group { position: relative; display: flex; flex-direction: column; min-height: 100svh; }
-.timeline-group .timeline-event { flex: 1; width: 100%; margin-block: 0; padding-block: clamp(.9rem, 2.4vh, 1.5rem); }
-.timeline-group .timeline-art { width: min(100%, 11rem, 18svh); }
-.timeline-group .step-nav { background: #f8f2e6; }
+#timeline-title { text-align: center; padding: 2.25rem 1rem .5rem; }
+.timeline-event { padding-block: clamp(1rem, 3vh, 2rem); }
+.timeline-art { width: min(100%, 11rem, 18svh); }

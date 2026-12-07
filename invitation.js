@@ -133,8 +133,19 @@
   function needsInvitationEnd(page) {
     return page.id === 'invitation' && page.getBoundingClientRect().bottom > window.innerHeight + 2;
   }
+  // Reading stops within the single timeline do not change the URL or browser history.
+  function nextTimelineStop(page) {
+    if (page.id !== 'celebrations') return null;
+    const rows = page.querySelectorAll('.timeline-event');
+    return [rows[2], rows[4]].find(row => row.getBoundingClientRect().top > 6);
+  }
   function advance() {
     const { page, link } = currentChapter();
+    const stop = nextTimelineStop(page);
+    if (stop) {
+      stop.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      return;
+    }
     if (needsInvitationEnd(page)) {
       page.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       return;
@@ -143,8 +154,9 @@
   }
   function syncCue() {
     const { page, link } = currentChapter();
-    cue.href = needsInvitationEnd(page) ? '#invitation' : link.href;
-    const label = needsInvitationEnd(page) ? 'Read the rest of the invitation' : link.textContent.replace(/[↑↓]/g, '').trim();
+    const stop = nextTimelineStop(page);
+    cue.href = stop ? '#celebrations' : needsInvitationEnd(page) ? '#invitation' : link.href;
+    const label = stop ? `Continue to ${stop.querySelector('h3').textContent}` : needsInvitationEnd(page) ? 'Read the rest of the invitation' : link.textContent.replace(/[↑↓]/g, '').trim();
     cue.title = label;
     cue.setAttribute('aria-label', label);
     cue.classList.toggle('to-top', link.hash === '#opening');

@@ -29,4 +29,4 @@ The static social metadata in `index.html` points to `assets/invitation-cover-mo
 
 Branch: `celebrations-timeline`. Start this checkout with `python3 -m http.server 8138 --bind 127.0.0.1` and visit `http://127.0.0.1:8138/#celebrations`. The original preview uses port 8137. This version uses the same five uncropped images, with a continuous centered line and the event details on the right.
 
-Timeline navigation groups Carnival with Sangeet, then Baarat with Varmala & Phera, followed by Reception and the venue.
+All five events share one `#celebrations` section titled **Celebration**, with no per-event URLs. The scroll arrow groups Carnival with Sangeet, then Baarat with Varmala & Phera, followed by Reception and the venue.
