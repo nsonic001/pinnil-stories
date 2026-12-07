@@ -2,7 +2,18 @@
 (() => {
   const el = (id) => document.getElementById(id);
   const header = document.querySelector("header");
-  new ResizeObserver(() => document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`)).observe(header);
+  const cover = el('opening'), hero = cover.querySelector('.hero'), copy = cover.querySelector('.cover-copy');
+  function measureCover() {
+    const outer = getComputedStyle(cover), inner = getComputedStyle(hero);
+    const before = header.offsetHeight + parseFloat(outer.paddingTop) + parseFloat(inner.borderTopWidth) + parseFloat(inner.paddingTop) + copy.getBoundingClientRect().height + parseFloat(inner.rowGap);
+    const after = parseFloat(outer.paddingBottom) + parseFloat(inner.borderBottomWidth) + parseFloat(inner.paddingBottom);
+    cover.style.setProperty('--cover-before-film', `${Math.ceil(before)}px`);
+    cover.style.setProperty('--cover-after-film', `${Math.ceil(after)}px`);
+  }
+  measureCover();
+  const coverObserver = new ResizeObserver(measureCover);
+  [header, copy].forEach(node => coverObserver.observe(node));
+  window.addEventListener('resize', measureCover);
   const film = el("film"),
     sound = el("sound");
   const section = el("opening"),

@@ -171,7 +171,9 @@ footer {
   font-size: 0.76em;
   font-weight: 400;
 }
-.tagline,
+.tagline {
+  font: italic 300 1.12rem/1.5 "Helvetica Neue", var(--sans);
+}
 .verse,
 .signoff {
   font: italic 1.12rem/1.5 var(--serif);
@@ -629,13 +631,12 @@ h3,
 .timeline-event { padding-block: clamp(1rem, 3vh, 2rem); }
 .timeline-art { width: min(100%, 11rem, 18svh); }
 
-/* Fit the text, uncropped film and scroll cue inside the small mobile viewport.
-   The minimum is intentional: very large text can still expand and scroll. */
+/* Keep the original cover typography, padding and gaps. Only the portrait
+   frame shrinks when the phone has less height available. */
 @media (max-width: 47.99rem) and (orientation: portrait) {
-  #opening { min-height: calc(100svh - var(--header-height, 62px)); padding: .45rem; }
-  .hero { min-height: calc(100svh - var(--header-height, 62px) - .9rem); grid-template-rows: auto minmax(9rem, 1fr); gap: .65rem; padding: .8rem .7rem calc(3.7rem + env(safe-area-inset-bottom, 0px)); }
-  .cover-copy h1 { margin: .13em 0 .07em; }
-  .cover-date { margin-top: .45rem; }
-  .location { margin: .25rem 0 0; }
-  .cinema { width: min(100%, 17rem, max(6rem, calc((100svh - var(--header-height, 62px) - 17rem) * .5625))); }
+  .cinema {
+    /* 12px is the frame border + padding. Reserve room for the bottom arrow. */
+    --room: calc(100svh - var(--cover-before-film, 25rem) - max(3.75rem + env(safe-area-inset-bottom, 0px), var(--cover-after-film, 3rem)) - 12px);
+    width: min(100%, 17rem, max(6rem, calc(var(--room) * .5625 + 12px)));
+  }
 }
