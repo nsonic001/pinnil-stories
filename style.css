@@ -628,3 +628,6 @@ h3,
 #timeline-title { text-align: center; padding: 2.25rem 1rem .5rem; }
 .timeline-event { padding-block: clamp(1rem, 3vh, 2rem); }
 .timeline-art { width: min(100%, 11rem, 18svh); }
+
+/* Leave a full reading stop for Reception before the venue starts. */
+.timeline-event:last-of-type { min-height: 100vh; min-height: 100dvh; }
