@@ -23,7 +23,7 @@ Edit text and destinations in `index.html`, presentation in `style.css`, and pla
 
 ## Link preview
 
-The static social metadata in `index.html` points to `assets/wedding-invitation-share-v4.jpg`, a 4:3 sharing cover with its heading, names and date inside the landscape crop area. Its absolute URLs use the repository’s GitHub Pages address. Update them if you move the site to another domain or repository.
+The static social metadata in `index.html` points to `assets/wedding-invitation-share-v8.jpg`, a 4:3 sharing cover with its heading, names and date inside the landscape crop area. Its absolute URLs use the repository’s GitHub Pages address. Update them if you move the site to another domain or repository.
 
 ## Alternate celebrations timeline
 
