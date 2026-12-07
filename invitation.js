@@ -136,14 +136,21 @@
   // Reading stops within the single timeline do not change the URL or browser history.
   function nextTimelineStop(page) {
     if (page.id !== 'celebrations') return null;
-    const rows = page.querySelectorAll('.timeline-event');
-    return [rows[2], rows[4]].find(row => row.getBoundingClientRect().top > 6);
+    const remaining = page.getBoundingClientRect().bottom - window.innerHeight;
+    if (remaining <= 3) return null;
+    const baarat = page.querySelectorAll('.timeline-event')[2];
+    const toBaarat = baarat.getBoundingClientRect().top;
+    if (toBaarat > 4 && toBaarat < remaining - 4) {
+      return { distance: toBaarat, label: 'Continue to Baarat' };
+    }
+    // Bottom-align the timeline so the preceding row stays visible above Reception.
+    return { distance: remaining, label: 'Continue to Reception' };
   }
   function advance() {
     const { page, link } = currentChapter();
     const stop = nextTimelineStop(page);
     if (stop) {
-      stop.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      window.scrollBy({ top: stop.distance, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       return;
     }
     if (needsInvitationEnd(page)) {
@@ -156,7 +163,7 @@
     const { page, link } = currentChapter();
     const stop = nextTimelineStop(page);
     cue.href = stop ? '#celebrations' : needsInvitationEnd(page) ? '#invitation' : link.href;
-    const label = stop ? `Continue to ${stop.querySelector('h3').textContent}` : needsInvitationEnd(page) ? 'Read the rest of the invitation' : link.textContent.replace(/[↑↓]/g, '').trim();
+    const label = stop ? stop.label : needsInvitationEnd(page) ? 'Read the rest of the invitation' : link.textContent.replace(/[↑↓]/g, '').trim();
     cue.title = label;
     cue.setAttribute('aria-label', label);
     cue.classList.toggle('to-top', link.hash === '#opening');
