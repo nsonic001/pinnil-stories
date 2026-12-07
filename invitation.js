@@ -1,4 +1,4 @@
-// The only video shipped is a physical 18-second extract. Never request the full film.
+// The only video shipped is a physical 17-second extract. Never request the full film.
 (() => {
   const el = (id) => document.getElementById(id);
   const film = el("film"),
@@ -84,7 +84,7 @@
     if (active) armTimeout();
   });
   film.addEventListener("timeupdate", () => {
-    if (active && film.currentTime >= 18) enter();
+    if (active && film.currentTime >= 17) enter();
   });
   film.addEventListener("ended", () => {
     if (active) enter();
