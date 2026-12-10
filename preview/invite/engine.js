@@ -23,7 +23,7 @@
   const ROOT = SAATH.root || "";
   const slug = (params.get("c") || "demo").replace(/[^a-z0-9-]/gi, "");
   // Photos and voice notes come from the website as absolute URLs; older records name files beside the couple.
-  const media = (src) => (/^(data:|blob:|https?:|\/)/.test(src) ? src : `${ROOT}couples/${slug}/${src}`);
+  const media = (src) => src.startsWith("./media/") ? src : (/^(data:|blob:|https?:|\/)/.test(src) ? src : `${ROOT}couples/${slug}/${src}`);
   // The family: from the page (a family's own link, i/<slug>/<key>, resolved by the site), or ?f=.
   const familyParam = (SAATH.family || params.get("f") || "").trim().slice(0, 40);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -48,9 +48,9 @@
       whenLine: (wd, time) => `${wd}, at ${time}`, addCal: "Add to calendar",
       // A function with no set end, as cards say it: "6:00 pm onwards" (onwards, 11 November 2026).
       fromTime: (time) => `${time} onwards`, whenFrom: (wd, time) => `${wd}, ${time} onwards`,
-      blessing: "With the blessings of our elders, you are invited to the wedding of",
+      blessing: "With the blessings of Lord Ganesha and our families, we invite you and your family to our wedding. Come dance with us, witness our vows, and bless our new beginning.",
       ownVoice: "Together with our families, we invite you to our wedding",
-      daughter: "Daughter of", son: "Son of", with: "with", close: "",
+      daughter: "D/o", son: "S/o", with: "with", close: "",
       dearAll: "Dear friends and family",
       storyT: "Our story", photosT: "Us, so far", swipe: "Swipe to see more",
       eventsT: "The celebrations",
@@ -648,6 +648,7 @@
   // choose the wedding itself (data.countTo "wedding", 24 November 2026): its function at the time they
   // gave (mainEvent, weddingAt), when it's one of this guest's functions, else the first as before.
   const countTarget = () => {
+    if (data.countdownStart) return { name: { en: "wedding celebrations" }, start: data.countdownStart };
     if (!full()) return data.wedding ? { name: { en: "" }, start: data.wedding } : null;
     if (data.countTo === "wedding" && occasion() === "wedding") {
       const m = mainEvent();
@@ -889,7 +890,7 @@
     }
     // ?lang= is "en", "hi" or the second language's own code ("mr"): the last two are the same page.
     const asked = params.get("lang");
-    lang = asked === "en" || asked === "hi" ? asked : asked && asked === L2 ? "hi" : data.lang || "en";
+    lang = "en";
     setTag();
     document.body.dataset.theme = theme.id;
     // The builder's preview, loaded again after every edit: no entrance animations (engine.css).
@@ -946,7 +947,7 @@
         if (el) scrollTo(0, el.getBoundingClientRect().top + scrollY);
       });
     });
-    $("#langBtn").addEventListener("click", () => setLang(lang === "en" ? "hi" : "en"));
+
     $("#soundBtn").addEventListener("click", toggleSound);
     // The music and language buttons step aside while the guest reads down the page and return on the way back up.
     let ly = scrollY;
@@ -1143,7 +1144,7 @@
     if (theme.opening?.edge) $("#gate").dataset.edge = "";
     $("#greet").innerHTML = family
       ? `${esc(u.dear(greetName()))}<small>${esc(u.dearSub)}</small>`
-      : `${esc(u.invited)}${own("invitedSub") || (has(data.city) && !hidden("heroTown")) ? `<small>${lines(u.invitedSub(pick(data.city)))}</small>` : ""}`; // the quick start leaves the city for later; a family may keep the town off the first screens (custom.hide "heroTown", Jatin, 17 November 2026); the couple's own small line shows whatever the town (23 November 2026)
+      : `<span class="greeting-invited">You're invited</span> <small class="wedding-greeting">to the wedding of</small> <span class="greeting-names">${esc(coupleName())}</span>`;
     tagEl($("#greet"));
     const type = theme.opening?.type || "envelope";
     // A theme may word its own hint (Genda's marigold strings use the curtains opening). In a language
@@ -1236,6 +1237,13 @@
     };
     const x = place(w, W, fx0, fx1), y = place(h, H, fy0, fy1);
     Object.assign(box.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
+    // Keep the prompt on the doorstep, just below the painted door frame.
+    if (theme.opening?.type === "doors" && theme.opening.doors) {
+      const threshold = y + h * theme.opening.doors[3];
+      const hint = $("#hint");
+      hint.style.top = `${Math.min(threshold + 8, H - hint.offsetHeight - 12)}px`;
+      hint.style.bottom = "auto";
+    }
     const framed = w < W - 1 || h < H - 1;
     const mirrored = framed && w >= W - 1 && H - h <= 0.5 * h;
     gate.classList.toggle("framed", framed && !mirrored);
@@ -1347,8 +1355,8 @@
       LAY.mountHero?.(host, api());
       $("#down").innerHTML = `<span>${esc(u.down)}</span>${CHEVRON}`;
       tagEl($("#down"));
-      $("#langBtn").textContent = switchLabel(u);
-      tagEl($("#langBtn"), tagOf(lang === "en" ? "hi" : "en"));
+
+
       return;
     }
     const h = theme.art?.heroZone;
@@ -1374,8 +1382,8 @@
     fitHero();
     $("#down").innerHTML = `<span>${esc(u.down)}</span>${CHEVRON}`;
     tagEl($("#down"));
-    $("#langBtn").textContent = switchLabel(u);
-    tagEl($("#langBtn"), tagOf(lang === "en" ? "hi" : "en"));
+
+
   }
 
   // Place the words where the painting is calm, pick the text tone from what is under them,
@@ -1596,8 +1604,8 @@
     // (scratch: "off", 17 November 2026): the date as it is, its day and place under it.
     const one = data.scratch === "one";
     const plain = data.scratch === "off";
-    const partsOf = (iso) => (one
-      ? [[u.date, fmt(iso, { day: "numeric", month: "long", year: "numeric" }), true]]
+    const partsOf = (iso, displayDate) => (one
+      ? [[u.date, displayDate || fmt(iso, { day: "numeric", month: "long", year: "numeric" }), true]]
       : [[u.day, fmt(iso, { day: "numeric" }), false], [u.month, fmt(iso, { month: "long" }), true], [u.year, fmt(iso, { year: "numeric" }), false]]);
     // A function shown with the wedding date (keyDate) is scratched too, in its own box with its name
     // over it, in date order: a family's main function can be the lagan (Dushyant & Parul, 11 November
@@ -1615,14 +1623,14 @@
     // deck (20 November 2026). A date with its time keeps that function's place.
     const wholeDay = hidden("dateWhen") || Boolean(ownLine("dateRange"));
     const html = groups.map((g, gi) => {
-      const parts = partsOf(g.iso).map((p) => [...p, n++]);
+      const parts = partsOf(g.iso, g.main && data.scratchDate).map((p) => [...p, n++]);
       const shown = parts.every(([, , , i]) => revealed.has(i));
       // The day and time under the date can be left out for one invite (custom.hide "dateWhen"): one time
       // for a day of several functions read as the pheras' (Surabhi, 16 November 2026).
       const line = g.main
-        ? `${hidden("dateWhen") ? "" : `${esc(full() ? whenOf(w === m ? m : null, fmt(w.start, { weekday: "long" }), w === m ? weddingAt(m) : w.start) : fmt(w.start, { weekday: "long" }))}<br>`}
+        ? `${hidden("dateWhen") ? "" : `${esc(data.scratchWhen || (full() ? whenOf(w === m ? m : null, fmt(w.start, { weekday: "long" }), w === m ? weddingAt(m) : w.start) : fmt(w.start, { weekday: "long" })))}<br>`}
         ${hidden("datePlace") ? "" : (custom().mainVenue === true || wholeDay || (theme.invShort === true && !has(w.place))) && has(data.venue?.name) ? `<span class="soft">${esc(pick(data.venue.name))}</span><br>` : !wholeDay && has(w.place) ? `<span class="soft">${esc(pick(w.place))}</span><br>` : ""}
-        ${data.events?.includes(w) ? `<button class="textbtn" type="button" data-cal="${data.events.indexOf(w)}" ${LA()}>${esc(u.addCal)}</button>` : ""}`
+        <a class="textbtn" href="./nilesh-pinnal-wedding.ics" download ${LA()}>${esc(u.addCal)}</a>`
         : `${esc(whenOf(g.e, fmt(g.e.start, { weekday: "long" }), g.e.start))}<br>
         ${placeOf(g.e) ? `<span class="soft">${esc(placeOf(g.e))}</span><br>` : ""}
         <button class="textbtn" type="button" data-cal="${data.events.indexOf(g.e)}" ${LA()}>${esc(u.addCal)}</button>`;
@@ -1728,7 +1736,7 @@
             ${parents && u.close ? `<p class="caps" ${LA()} style="margin-top:12px">${esc(u.close)}</p>` : ""}
             ${u.inviteAfter ? `<p class="inv-after" ${LA()}>${u.inviteAfter.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
             ${hidden("invWhen") || shortInv ? "" : `
-            ${mainDate() ? `<p class="inv-when" ${LA()}>${esc(fmt(mainDate(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</p>` : ""}
+            ${mainDate() ? `<p class="inv-when" ${LA()}>${esc(data.invitationDateLabel || fmt(mainDate(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }))}</p>` : ""}
             ${full() && invPlace() ? `<p class="inv-place" ${LA()}>${esc(invPlace())}</p>` : ""}
             ${!full() && has(data.city) ? `<p class="inv-place" ${LA()}>${esc(pick(data.city))}</p>` : ""}
             ${keyDates().map((e) => `<p class="caps inv-key-k" ${LA()}>${esc(String(pick(e.name)).trim())}</p><p class="inv-key" ${LA()}>${esc(keyDay(e, { year: true }))}</p>`).join("")}`}
@@ -1784,22 +1792,20 @@
           const tone = custom().moodAs?.[e.id] || slot;
           const mood = theme.moods?.[tone]?.accent ? ink(theme.moods[tone].accent) : null;
           const file = arts.get(e);
-          const img = file ? base + file : null;
-          const i = data.events.indexOf(e);
+          const img = e.photo || (file ? base + file : null);
           // A function at a venue of its own gives its place, its town and Directions here, and its full
           // address in the venue section below: given twice, it crowded the list (Surabhi, 5 November
           // 2026). Only a place left unnamed keeps its address here. walk.js's sheet does the same.
           return `<article class="tl"${mood ? ` style="--mood:${esc(mood)}"` : ""}>
-            ${img ? `<img class="art reveal" src="${img}" alt="" loading="lazy" decoding="async">` : `<span class="art glyph reveal" aria-hidden="true">${ORN}</span>`}
+            ${img ? `<img class="art reveal" src="${esc(img)}" alt="${esc(pick(e.name))} wedding artwork" loading="lazy" decoding="async">` : `<span class="art glyph reveal" aria-hidden="true">${ORN}</span>`}
             <div class="txt reveal">
               ${days ? "" : `<span class="caps" ${LA()}>${esc(fmt(e.start, { weekday: "short", day: "numeric", month: "short" }))}</span>`}
-              ${e.noTime === true ? "" : `<span class="time" ${LA()}>${timeParts(e)}</span>`}
+              ${e.noTime === true ? "" : `<span class="time" ${LA()}>${timeParts(e).replace(/\b(am|pm)\b/gi, m => m.toUpperCase())}</span>`}
               ${hidden("eventName") ? "" : `<span class="nm${allCaps(pick(e.name)) ? " is-caps" : ""}" ${LA()}>${esc(pick(e.name))}${hiUnder(e) ? `<small ${L2A()}>${esc(e.name.hi)}</small>` : ""}</span>`}
-              ${has(e.place) && !hidden("eventPlace") ? `<span class="place" ${LA()}>${esc(pick(e.place))}</span>` : ""}
+              ${e.message ? `<span class="place" ${LA()}>${esc(e.message)}</span>` : has(e.place) && !hidden("eventPlace") ? `<span class="place" ${LA()}>${esc(pick(e.place))}</span>` : ""}
               ${has(e.address) && !has(e.place) ? `<span class="addr" ${LA()}>${esc(pick(e.address))}</span>` : ""}
               ${has(e.address) && has(e.place) && awayTown(e) ? `<span class="addr" ${LA()}>${esc(awayTown(e))}</span>` : ""}
               ${townLine(e) ? `<span class="addr" ${LA()}>${esc(townLine(e))}</span>` : ""}
-              <button class="textbtn" type="button" data-cal="${i}" ${LA()}>${esc(u.addCal)}</button>
               ${mapOf(e) ? `<a class="textbtn" href="${esc(mapOf(e))}" target="_blank" rel="noopener" ${LA()}>${esc(u.directions)}</a>` : ""}
             </div>
           </article>`;
@@ -1849,7 +1855,7 @@
         }).join("")}
       </div>`);
     }
-    const city = has(data.city) ? `<p class="city reveal" ${LA()}>${esc(pick(data.city))}</p>` : "";
+    const city = has(data.city) ? `<p class="city reveal" ${LA()}>${esc(data.venue.displayCity || pick(data.city))}</p>` : "";
     const first = custom().venueFirst === true && has(data.venue.name);
     return sec("venue", u.venueT, `
       ${first ? "" : city}
@@ -2141,10 +2147,13 @@
 
   // The map is Google's and the song player is YouTube's or Spotify's: both load only on a tap.
   function loadMap() {
-    let q = `${data.venue.name?.en || ""}, ${data.city?.en || ""}`;
-    try { q = new URL(data.venue.map).searchParams.get("query") || q; } catch {}
-    $("#mapBox").classList.add("loaded");
-    $("#mapBox").innerHTML = `<iframe title="${esc(t().mapTitle(pick(data.venue.name)))}" src="https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=14&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    const frame = document.createElement('iframe');
+    frame.src = data.venue.embed;
+    frame.title = 'Hillcrest Hotel & Resort location';
+    frame.width = '600'; frame.height = '450'; frame.allowFullscreen = true;
+    frame.loading = 'lazy'; frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('#mapBox').classList.add('loaded');
+    $('#mapBox').replaceChildren(frame);
   }
   function loadSong() {
     const url = data.song.url;

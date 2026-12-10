@@ -903,3 +903,12 @@ body.dark .hw-top { color: color-mix(in srgb, var(--paper) 30%, white); }
    Paithani's too faint to read on its purple (20 November 2026), and every dark design had the same. Heavier rules
    (custom.boldEvents, boldText) still win. */
 :where(body.dark) :is(.lede, .soft, .inv-lede, .inv-place, .inv-after, .tl .place, .tl .addr, .tl .time small, .count-to, .venue-addr, .travel li, .dress p) { font-weight: 500; }
+
+body.parents-typed .inv .inv-of-k { text-transform: none; }
+
+.greet .wedding-greeting { margin: .2rem 0 .35rem; padding: 0; font: 500 clamp(14px, 3.6vw, 17px)/1.4 var(--caps); letter-spacing: .035em; text-transform: none; }
+.greeting-names { display: block; font: 400 clamp(38px, 10vw, 48px)/1.12 var(--script); }
+
+.inv .inv-lede { max-width: 36ch; text-wrap: pretty; }
+
+#celebrations .tl .txt > .caps { text-transform: none; }
