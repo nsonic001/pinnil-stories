@@ -452,8 +452,8 @@ body.dark .hw-name { filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.6)); }
 .inv .inv-of span { font-style: normal; font-weight: 600; color: var(--ink); }
 .inv .inv-of:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font: 400 17px/1.6 var(--deva); }
 /* The day and place stand apart from the families above them (28px, 18 until 20 November 2026, as on the cards). */
-.inv-when { margin-top: 28px !important; font: 500 17px/1.4 var(--serif); color: var(--ink); }
-.inv-place { font: italic 400 16px/1.4 var(--serif); color: var(--ink-soft); }
+.inv-when { margin-top: 28px !important; font: 500 19px/1.4 var(--serif); color: var(--ink); }
+.inv-place { font: italic 400 18px/1.4 var(--serif); color: var(--ink-soft); }
 .inv-when:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)), .inv-place:is(:lang(hi), :lang(mr), :lang(bn), :lang(as), :lang(pa), :lang(ur), :lang(te), :lang(gu), :lang(ta)) { font-family: var(--deva); font-style: normal; }
 .inv-follow { margin-top: 16px !important; }
 /* Another function's date under the place, its name over it (keyDate). */
@@ -909,12 +909,21 @@ body.parents-typed .inv .inv-of-k { text-transform: none; }
 .greet .wedding-greeting { margin: .2rem 0 .35rem; padding: 0; font: 500 clamp(14px, 3.6vw, 17px)/1.4 var(--caps); letter-spacing: .035em; text-transform: none; }
 .greeting-names { display: block; font: 400 clamp(38px, 10vw, 48px)/1.12 var(--script); }
 
-.inv .inv-lede { margin-top: 23px; max-width: 36ch; text-wrap: pretty; }
+.inv .inv-lede { margin-top: 23px; margin-bottom: 18px; max-width: 36ch; text-wrap: pretty; }
 
+#celebrations .tl { padding-block: clamp(26px, 6vw, 34px); }
+#celebrations .tl .txt { row-gap: .45rem; }
 #celebrations .tl .txt > .caps { text-transform: none; }
+#celebrations .tl .caps + .time { margin-top: 0; }
+#celebrations .tl .place { line-height: 1.5; }
 
 /* Size the trimmed monogram to its ink rather than the original padded canvas. */
 .arch-card .inv-logo.whole { max-width: 108px; height: auto; aspect-ratio: auto; margin-bottom: 4px; }
 .so-logo.whole { width: 120px; height: auto; margin-top: 12px; }
 
 .arch-in > .inv-ganesh-photo { display: block; justify-self: center; transform: translateY(-6px); width: min(135px, 57.5%); height: auto; margin: 0 auto 6px; }
+
+/* Give the bride's parent line the full width of the arch, rather than 34ch. */
+body.parents-typed .inv .bride-parents { max-width: 100%; font-size: clamp(.875rem, 3.9vw, 1rem); letter-spacing: 0; }
+
+.signoff .instagram-link { display: inline-flex; align-items: center; justify-content: center; gap: .45em; min-height: 44px; margin-top: .75rem; padding-inline: .5rem; color: var(--ink); text-underline-offset: .2em; }

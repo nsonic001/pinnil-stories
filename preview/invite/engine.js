@@ -1705,7 +1705,7 @@
     const person = (p, par, word, first) => {
       const name = `<p class="name" ${LA()}>${esc(keepTitle(nm(p)))}</p>`;
       if (!has(par)) return name;
-      if (!around) return `${name}<p class="caps inv-of-k" ${LA()} style="margin-top:4px;max-width:none">${esc(word)}</p><p class="parents" ${LA()}>${parentBlock(par)}</p>`;
+      if (!around) return `${name}<p class="caps inv-of-k" ${LA()} style="margin-top:4px;max-width:none">${esc(word)}</p><p class="parents${p === data.her ? " bride-parents" : ""}" ${LA()}>${parentBlock(par)}</p>`;
       const of = `<p class="inv-of" ${LA()}>${esc(word)} <span>${parentLines(par)}</span></p>`;
       return first ? `${of}${name}` : `${name}${of}`;
     };
@@ -2053,6 +2053,10 @@
         ${closeNames() ? `<p class="so-names" ${LA()}>${names}</p>` : ""}
         ${hidden("madeWith") ? "" : `<a class="made" href="https://saath.studio" target="_blank" rel="noopener"><span ${LA()}>${esc(u.made)}</span><img src="${ROOT}mark.svg" alt="" width="16" height="16">saath.studio</a>`}
         ${nextWedding(u)}
+        <a class="instagram-link" href="https://www.instagram.com/pinnil_stories" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @pinnil_stories (opens in a new tab)">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>@pinnil_stories</span>
+        </a>
       </footer>`;
     document.documentElement.style.setProperty("--arch", `url("${archMask()}")`);
     drawArch();
