@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pinnil Stories//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nilesh-pinnal-wedding-20270209@pinnil-stories.in
+DTSTAMP:20261210T160340Z
+DTSTART;VALUE=DATE:20270209
+DTEND;VALUE=DATE:20270211
+SUMMARY:Nilesh & Pinnal Wedding
+LOCATION:Hillcrest Hotel & Resort\, Aburoad
+URL:https://maps.app.goo.gl/Dc5eyfkvGzJagFvy8
+DESCRIPTION:Directions: https://maps.app.goo.gl/Dc5eyfkvGzJagFvy8
+END:VEVENT
+END:VCALENDAR
