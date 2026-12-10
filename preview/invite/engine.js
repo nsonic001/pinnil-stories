@@ -1726,7 +1726,7 @@
         ${paint || `<svg class="arch-top" id="archTop" aria-hidden="true"></svg>
         <i class="pillar l" aria-hidden="true"></i><i class="pillar r" aria-hidden="true"></i>`}
         <div class="arch-in">
-          ${blessing ? `<img class="inv-blessing" src="${blessing}" alt="" decoding="async">${line}${logoMark("inv-logo")}` : emblem ? `${emblem}${line}${logoMark("inv-logo")}` : `${logoMark("inv-logo")}${line}`}
+          ${data.ganeshPhoto ? `<img class="inv-ganesh-photo" src="${esc(data.ganeshPhoto)}" alt="Lord Ganesha" decoding="async">${line}` : blessing ? `<img class="inv-blessing" src="${blessing}" alt="" decoding="async">${line}${logoMark("inv-logo")}` : emblem ? `${emblem}${line}${logoMark("inv-logo")}` : `${logoMark("inv-logo")}${line}`}
           <div class="inv">
             ${u.inviteFrom ? `<p class="inv-from" ${LA()}>${u.inviteFrom.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => `<span>${esc(nb(l))}</span>`).join("")}</p>` : ""}
             <p class="inv-lede" ${LA()}>${esc(parents ? u.blessing : u.ownVoice)}</p>
@@ -2015,7 +2015,7 @@
     // their own upload, so each gets room to be read. The arch too, for its elephants or peacocks
     // either side (4 November 2026).
     const whole = ["storymap", "custom", "upload", "arch"].includes(data.logo?.family) ? " whole" : "";
-    return `<img class="${cls}${whole}" src="${esc(dark && data.logoDark ? data.logoDark : data.logoSrc)}" alt="" decoding="async" onerror="this.remove()">`;
+    return `<img class="${cls}${whole}" src="${esc(dark && data.logoDark ? data.logoDark : data.logoSrc)}" alt="Nilesh and Pinnal’s wedding logo" decoding="async" onerror="this.remove()">`;
   }
   // One couple's ending without their names under their logo (custom.hide "closeNames", set by us): Sonali's own
   // logo carries "Sanat & Kiran", and the names again under it looked repetitive to her (20 November 2026). Every

@@ -909,6 +909,12 @@ body.parents-typed .inv .inv-of-k { text-transform: none; }
 .greet .wedding-greeting { margin: .2rem 0 .35rem; padding: 0; font: 500 clamp(14px, 3.6vw, 17px)/1.4 var(--caps); letter-spacing: .035em; text-transform: none; }
 .greeting-names { display: block; font: 400 clamp(38px, 10vw, 48px)/1.12 var(--script); }
 
-.inv .inv-lede { max-width: 36ch; text-wrap: pretty; }
+.inv .inv-lede { margin-top: 23px; max-width: 36ch; text-wrap: pretty; }
 
 #celebrations .tl .txt > .caps { text-transform: none; }
+
+/* Size the trimmed monogram to its ink rather than the original padded canvas. */
+.arch-card .inv-logo.whole { max-width: 108px; height: auto; aspect-ratio: auto; margin-bottom: 4px; }
+.so-logo.whole { width: 120px; height: auto; margin-top: 12px; }
+
+.arch-in > .inv-ganesh-photo { display: block; justify-self: center; transform: translateY(-6px); width: min(135px, 57.5%); height: auto; margin: 0 auto 6px; }
