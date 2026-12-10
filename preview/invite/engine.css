@@ -927,3 +927,7 @@ body.parents-typed .inv .inv-of-k { text-transform: none; }
 body.parents-typed .inv .bride-parents { max-width: 100%; font-size: clamp(.875rem, 3.9vw, 1rem); letter-spacing: 0; }
 
 .signoff .instagram-link { display: inline-flex; align-items: center; justify-content: center; gap: .45em; min-height: 44px; margin-top: .75rem; padding-inline: .5rem; color: var(--ink); text-underline-offset: .2em; }
+
+/* Four closing sentences, each on its own line; allow reflow at large text sizes. */
+.signoff .so-text { max-width: none; }
+.signoff .so-text > span:first-child:not(:only-child) { font: inherit; color: inherit; letter-spacing: inherit; text-transform: none; margin-bottom: 0; }
