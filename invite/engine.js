@@ -2015,7 +2015,7 @@
     // their own upload, so each gets room to be read. The arch too, for its elephants or peacocks
     // either side (4 November 2026).
     const whole = ["storymap", "custom", "upload", "arch"].includes(data.logo?.family) ? " whole" : "";
-    return `<img class="${cls}${whole}" src="${esc(dark && data.logoDark ? data.logoDark : data.logoSrc)}" alt="Nilesh and Pinnal’s wedding logo" decoding="async" onerror="this.remove()">`;
+    return `<img class="${cls}${whole}" src="${esc(dark && data.logoDark ? data.logoDark : data.logoSrc)}" alt="Nilesh and Pinnal’s wedding logo" ${cls === "so-logo" ? 'loading="lazy" fetchpriority="low" width="360" height="450"' : ""} decoding="async" onerror="this.remove()">`;
   }
   // One couple's ending without their names under their logo (custom.hide "closeNames", set by us): Sonali's own
   // logo carries "Sanat & Kiran", and the names again under it looked repetitive to her (20 November 2026). Every
