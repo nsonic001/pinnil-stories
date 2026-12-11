@@ -1855,7 +1855,8 @@
         }).join("")}
       </div>`);
     }
-    const city = has(data.city) ? `<p class="city reveal" ${LA()}>${esc(data.venue.displayCity || pick(data.city))}</p>` : "";
+    const venueCity = data.venue.displayCity ?? pick(data.city);
+    const city = venueCity ? `<p class="city reveal" ${LA()}>${esc(venueCity)}</p>` : "";
     const first = custom().venueFirst === true && has(data.venue.name);
     return sec("venue", u.venueT, `
       ${first ? "" : city}
